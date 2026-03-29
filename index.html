@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending Clips Today</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.page {
+  max-width: 480px;
+  margin: auto;
+}
+
+/* VIDEO */
+.video-box {
+  width: 100%;
+  background: #000;
+}
+
+video {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+/* TITLE */
+.rec-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 15px 6px;
+}
+
+/* ADS */
+.native-wrap, .banner-300 {
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+}
+
+/* FALLBACK */
+.fallback {
+  color: #aaa;
+  text-align: center;
+  font-size: 14px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- VIDEO -->
+<div class="video-box">
+<video 
+id="player"
+controls
+muted
+autoplay
+playsinline
+preload="metadata"
+controlsList="nodownload noremoteplayback"
+disablePictureInPicture
+>
+<source id="videoSource" src="" type="video/mp4">
+</video>
+
+<div id="fallback" class="fallback" style="display:none;">
+⚠️ Video unavailable. Please refresh.
+</div>
+</div>
+
+<!-- TITLE -->
+<div class="rec-title">
+🔥 Trending Clips You Shouldn't Miss
+</div>
+
+<!-- NATIVE ADS (UPDATED) -->
+<div class="native-wrap">
+<script async="async" data-cfasync="false" src="https://possessedannihilation.com/e93c0137aaa96ed8325629fb6b33e330/invoke.js"></script>
+<div id="container-e93c0137aaa96ed8325629fb6b33e330"></div>
+</div>
+
+<!-- BANNER DELAY LOAD -->
+<div class="banner-300" id="banner"></div>
+
+</div>
+
+<script>
+(function () {
+
+const params = new URLSearchParams(window.location.search);
+let video = params.get("v");
+
+/* VIDEO SOURCE */
+if (video) {
+  if (!video.startsWith("http")) {
+    video = "https://cdn.videy.co/" + video;
+  }
+} else {
+  video = "https://cdn.videy.co/qXclhh4a1.mp4";
+}
+
+const player = document.getElementById("player");
+const source = document.getElementById("videoSource");
+
+source.src = video;
+player.load();
+
+/* AUTOPLAY SAFE */
+player.play().catch(() => {});
+
+/* ERROR HANDLER */
+player.onerror = function () {
+  document.getElementById("fallback").style.display = "block";
+};
+
+/* DELAY LOAD BANNER (BIAR UX AMAN) */
+setTimeout(() => {
+
+  const banner = document.getElementById("banner");
+
+  const s1 = document.createElement("script");
+  s1.innerHTML = `
+    atOptions = {
+      key : 'ca4ea2c14dbde05405fa08bd6e7bb612',
+      format : 'iframe',
+      height : 250,
+      width : 300,
+      params : {}
+    };
+  `;
+
+  const s2 = document.createElement("script");
+  s2.src = "https://possessedannihilation.com/ca4ea2c14dbde05405fa08bd6e7bb612/invoke.js";
+
+  banner.appendChild(s1);
+  banner.appendChild(s2);
+
+}, 2000);
+
+})();
+</script>
+
+</body>
+</html>
